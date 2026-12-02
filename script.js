@@ -26,6 +26,11 @@ if (businessData.photos.length) {
     const image = document.createElement('img');
     image.className = 'gallery-item';
     image.src = photo;
+    image.addEventListener('error', () => {
+      if (image.dataset.fallbackAttempted) return;
+      image.dataset.fallbackAttempted = 'true';
+      image.src = photo.split('/').pop();
+    });
     image.alt = `Фото шиномонтажа Bunker car ${index + 1}`;
     gallery.appendChild(image);
   });
